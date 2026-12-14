@@ -32,9 +32,12 @@ Derfor: stemmen først, bildene etterpå.
 - Åpner på bevegelse, med teksten i første bilde: de tre første sekundene avgjør
 - Levende tekst: stor tekst som hopper rundt, en huskelapp som hukes av, eller
   TV-grafikk
+- Tre utgaver av hver annonse: ren, med b-roll, og en rask «vekker»
+- Følger ansiktet når du går med kameraet (`ansikt.swift`, Mac), og klipper
+  bare i ekte stillhet så setningene blir hele
 - Rendrer MP4 direkte med ffmpeg, og bygger samme film som CapCut-prosjekt
 - Svensk versjon av samme film med svensk teksting, og engelsk når du filmer på nytt
-- To annonsetekster per video, og en melding til den som kjører annonsene
+- En melding til den som kjører annonsene når filmene er levert
 
 **Hva agenten ALDRI gjør:** genererer før du har sagt ja til forslaget, skriver
 tekst eller tall inn i de genererte bildene (modellen staver norsk feil og

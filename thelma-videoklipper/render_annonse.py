@@ -120,7 +120,9 @@ def zoomfilter(plan):
     for a, b, f in reversed(plan["zoom"]):
         z = f"if(between(in_time,{a},{b}),{f},{z})"
     y = plan.get("zoom_y", 0.35)
-    return f",zoompan=z='{z}':x='(iw-iw/zoom)/2':y='(ih-ih/zoom)*{y}':d=1:s=1080x1920:fps=30"
+    # fps=30 FØR zoompan: zoompan gir ett bilde ut per bilde inn og stempler dem som 30 fps, så et 50 fps-opptak
+    # ble sakte film ute av takt med lyden.
+    return f",fps=30,zoompan=z='{z}':x='(iw-iw/zoom)/2':y='(ih-ih/zoom)*{y}':d=1:s=1080x1920:fps=30"
 
 
 def filtergraf(plan, total, kort_fil, kort_lengde, ass, biter=None, ut=lambda t: t):

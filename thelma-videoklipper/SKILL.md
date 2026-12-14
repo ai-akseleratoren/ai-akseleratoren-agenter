@@ -35,6 +35,27 @@ Instagram, med egne klipp. Harde kutt, stor tekst øverst eller sentrert.
 - Ingen logo, ingen CTA i videoen. Bildeteksten bærer historien, lyden legges
   på i Instagram.
 - Vis eieren MP4-en før noe legges i publiseringskøen.
+- **Gi hver dags reel sitt eget format.** Bruk aldri samme format to innlegg på rad, ellers
+  ser alle like ut. Bytt mellom:
+  - *Historie:* en montasje med myke overganger (0,25–0,3 s). Maks ett bilde av
+    hovedhandlingen per person. Fyll resten med stedet, folk, detaljer, transport og et
+    nært ansikt til slutt.
+  - *Action:* rundt 60 sekunder med 15–20 bilder av personene eieren nevner, 2–2,4 s hver
+    fra omtrent ett sekund før høydepunktet, to av dem i sakte film. Legg et bilde av
+    stedet mellom hvert fjerde eller femte. Finn høydepunktene fra toppene i lyden, og se
+    en stripe på fem bilder rundt hver topp.
+  - *Fartsrampe:* hvert bilde delt i to, vanlig fart inn mot høydepunktet og sakte film
+    gjennom det, harde kutt, en teller («1/8») og musikk der lengdene går opp i hele takter.
+  - *Minnevideo:* liggende format, rundt 60 sekunder, rolig musikk og bilder blandet inn.
+    Klipp og bilder i et annet format vises hele på uskarp bakgrunn.
+- **Kontaktark av ALLE klippene først** (åtte bilder per klipp). List øyeblikkene, og velg
+  etterpå. Sjekk også lengden: ett klipp på et halvt sekund kuttet en hel video til tre.
+- **Teksttidene krymper med overgangen** for hvert kutt. Regn dem ut på nytt når
+  overgangene endres.
+- **Skal et liggende klipp stå, flytt utsnittet til personen.** Se kontaktarket: første
+  forsøk klippet eieren ut av bildet.
+- **Musikk: bare egen eller royaltyfri.** Lag den med `cassetteai/music-generator` på
+  fal.ai (30 sekunder). Aldri kommersiell musikk.
 
 **D. Ren stemme i serie (B2B, LinkedIn).** Eieren leser bare inn lyd. Thelma
 skriver manuset, eieren leser inn, så type A med b-roll fra et felles
@@ -161,6 +182,59 @@ Første gang vi gjorde det, fant den to feil: ett helt ord var borte, og ett var
 - Forhåndsvisninger: krymp bildet, men kopier lyden urørt (`-c:a copy`). En forhåndsvisning
   med nedkodet lyd fikk eieren til å tro at annonsen skurret.
 
+## Tre utgaver av hver annonse
+
+Lag tre utgaver fra samme opptak, én plan per utgave:
+- `1-ren`: bare eieren, teksting og statements.
+- `2-broll`: 3–4 b-roll fra biblioteket, myke overganger.
+- `3-vekker`: kjempetekst ord for ord, bokser eller tavle nederst, korte harde
+  b-roll-kutt, hopp inn på ansiktet og takt i musikken.
+
+**Ett opptak kan være to annonser.** Har opptaket to historier etter hverandre med felles
+avslutning, del det. Sier han «tre ting» og lister fire, klippes den fjerde.
+
+## Når filmene blir ensformige
+
+Ett opptak fra ett sted med samme utsnitt hele veien er ikke nok, heller ikke i tre
+utgaver. Eieren ville ha kjappere klipp, mer fart, mange scener, ulike farger og
+skrifttyper, og utgaver der han ikke vises og teksten bærer filmen.
+
+- Be om opptak fra tre–fire steder med én setning per sted, pluss stumme b-roll-klipp fra
+  samme sted.
+- Skift bilde hvert 1,5–3 sekund: annet sted, annet utsnitt, b-roll eller ren tekstplakat.
+- Hooken står som tekst i første bilde, og første bilde har bevegelse.
+- Bevis skal med der det finnes: skjermbilder som viser at agentene har jobbet, uten
+  kundenavn og ekte tall.
+- Rask stil: fargeplakater i fullskjerm, blink i kuttene, tekst ord for ord som skifter
+  farge og skrift, og 7 % høyere fart til slutt (`setpts=PTS/1.07`, `atempo=1.07`).
+
+## Opptak der du går med kameraet
+
+- **Ansiktet vandrer ut av 9:16.** `swift ansikt.swift <mappe med bilder>` (Apple Vision,
+  bare Mac) gir ansiktets x per bilde. Bruk verdiene til en `crop_x` som følger ham. Fast
+  `crop_x` holder bare når kameraet står stille.
+- **Aldri klipp «eh», pust eller småpauser midt i en setning**, og aldri ta ut en del av
+  en setning. Da hakker filmen. Klipp bare i ekte stillhet målt i lyden, pluss hele
+  setninger eller omstarter som begynner og slutter i stillhet. `stram.py` brukes ikke på
+  slike opptak. Lengre film er bedre enn hakkete film.
+- **Mål stillhetsterskelen per opptak.** Ute med tydelig stemme passet under -27 dB i over
+  0,7 s. I en lounge der han snakket lavt (støygulv -42 dB, tale ned mot -33) ville samme
+  terskel klippet bort hele setninger. Se på persentilene fra `stram.nivå`, og legg
+  terskelen 6–7 dB over støygulvet.
+- **`stram.py` klipper halen av lange ord** («finansdirektør», «regnskapssystemet») når
+  kuttet er merket «eh/lyd». Transkriber den klipte lyden og les den mot originalen.
+- **Stedet er poenget når han filmer et sted med vilje.** Ikke klipp ut setningen om
+  stedet, og ikke beskjær bort det som viser det. Bruk et bredt utsnitt (4:3 av kilden,
+  1080x810) midt i det stående bildet med uskarp bakgrunn, og tekst over og under. Si fra
+  om logoer i bildet én gang, og la eieren bestemme.
+- **Holder han kameraet på armlengdes avstand**, fyller hodet hele 9:16-utsnittet. Bruk det
+  brede oppsettet som grunnbilde og det tette bare som avveksling.
+- **Logo bak hodet:** `zoom` 1.18 på hele filmen med `zoom_y` 1.0 skjærer bort toppen av
+  bildet.
+- **50 fps-opptak** ble sakte film ute av takt med lyden. `render_annonse.py` setter nå
+  30 fps før zoomen. Sjekk likevel kontaktarket helt til slutt: sluttkortet skal være
+  siste bilde, og fila skal være like lang som planen sier.
+
 ## Regler for de genererte klippene
 
 **Ett motiv i høyden.** Videomodellen legger brede motiver på siden når du ber
@@ -196,11 +270,15 @@ python3 transkriber.py stemme.m4a                        # ord for ord med tid -
 python3 svensk_transkript.py transkript.txt svensk.txt > transkript-se.txt
 python3 kinetisk.py --demo                               # levende tekst (bygg ass-fila i et eget lite skript)
 python3 stram.py film.mp4 transkript.txt                 # pauser og «eh» mellom ordene -> biter
+swift ansikt.swift mappe-med-bilder                      # ansiktets x per bilde (Mac) -> crop_x
 ~/capcutapi/.venv/bin/python bygg_annonse.py plan.json "Navn"     # CapCut-draft
 ~/capcutapi/.venv/bin/python render_annonse.py plan.json NO-navn.mp4 [--fra 0 --til 8]
 ```
 
-Alle skriptene har `--demo` som selvtest uten nett.
+Alle Python-skriptene har `--demo` som selvtest uten nett.
+
+Er Macen arm64 og bibliotekene i `.venv` bygget for Intel, feiler numpy-importen. Kjør da
+med `arch -x86_64` foran (`arch -x86_64 ~/capcutapi/.venv/bin/python render_annonse.py …`).
 
 ### Planen
 
@@ -286,11 +364,10 @@ heter «SE <navn>» / «EN <navn>».
 
 - Én kampanjemappe per produkt i den delte disken, med undermappene
   **Norsk / Svensk / Engelsk**. Aldri bland kampanjer i samme mappe.
-- **To annonsetekster per video, alltid**, i språkmappa: A = «se denne filmen
-  og lær …» (får folk til å se videoen), B = tekst som følger videoen og leder
-  til CTA-lenken. Ingen dato, pris, «live» eller garantier.
+- **Annonsetekstene skrives med copy-maskinen, ikke av Thelma.** De legges i
+  språkmappa. Ingen dato, pris, «live» eller garantier.
 - I rota av kampanjemappa: en README til den som kjører annonsene (på
-  vedkommendes språk) om hva som ligger der, hvordan A- og B-tekstene brukes,
+  vedkommendes språk) om hva som ligger der, hvordan tekstene brukes,
   og annonsereglene.
 - **Hver leveranse avsluttes med en melding til den som kjører annonsene**:
   mappe, filnavn med ett-linjes innhold, hvor tekstene ligger, hva som
@@ -299,6 +376,11 @@ heter «SE <navn>» / «EN <navn>».
   speiles), og flytt dem i Drive etterpå. Drive-tilkoblingen tåler ikke store
   filer direkte. Står synken stille: avslutt og start Google Drive på nytt, og
   sjekk at prosessen faktisk kjører.
+- Nekter Drive å flytte en fil som desktop-appen har lastet opp, kopier den til
+  språkmappa i stedet og gi kopien det opprinnelige filnavnet.
+- Sjekk at Google Drive kjører og er innlogget før du lover levering. På tregt
+  nett kommer ikke filer på 65–110 MB opp: la dem ligge og vent på vanlig nett.
+  Send aldri leveringsmeldingen før filene faktisk ligger i kampanjemappa.
 
 ## Annonsereglene
 
