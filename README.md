@@ -27,6 +27,8 @@ Har du aldri gjort dette før: start med **Referat-agenten** eller
 
 Sist oppdatert 13. november 2026. Alle agentene er hentet fra versjonene jeg bruker i dag, med det de har lært siden sist.
 
+Nytt 15. desember: **thelma-videoklipper** spør først hva du har av verktøy fra før, så du slipper å kjøpe noe du ikke trenger. Hun lager tre utgaver av hver annonse, følger ansiktet når du går med kameraet, og rendrer ferdig film uten CapCut.
+
 Nytt 13. november: **klonen-video** og **pakkeren-podkast** er nye. **rubin-innholdsagent** har fått en tallagent som leser din egen YouTube-kanal. **thelma-videoklipper** har lært å måle pauser i lyden, åpne på bevegelse og kontrollere at ingen ord ble klippet bort.
 
 ### YouTube og podkast
@@ -49,7 +51,7 @@ Nytt 13. november: **klonen-video** og **pakkeren-podkast** er nye. **rubin-innh
 - **zoom-leads-agenten** — høster leads fra webinaret og lager ringeliste
 - **webinar-telleren** — teller påmeldinger og varsler deg underveis
 - **sully-funnelvakt** — overvåker at traktene dine faktisk virker
-- **thelma-videoklipper** — videoannonser fra din egen stemme, ferdig i CapCut
+- **thelma-videoklipper** — videoannonser fra din egen stemme, laget med verktøyene du har fra før
 - **rackham-salgsstrateg** — leser transkriptet fra et 1:1-salgsmøte og gir deg referatet, møte 2 og prisen på et 6/12-måneders samarbeid
 - **chatklonen** — fletter chatten fra tidligere webinarsendinger inn i reprisen, tidsatt etter det du faktisk sier
 - **miller-sosiale-medier** — skriver og legger i kø Facebook- og Instagram-poster, stories og reels som går ut av seg selv
