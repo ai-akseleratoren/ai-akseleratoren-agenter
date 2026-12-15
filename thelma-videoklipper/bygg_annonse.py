@@ -23,16 +23,19 @@ import pathlib
 import re
 import sys
 
-# Biblioteket bor i den klonede capcutapi-mappa; vår egen kode bor her.
+# Biblioteket bor i den klonede capcutapi-mappa; skriptene bor her.
 CAPCUTAPI = pathlib.Path.home() / "capcutapi"
 sys.path.insert(0, str(CAPCUTAPI))
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 
-from add_audio_track import add_audio_track          # noqa: E402
-from add_text_impl import add_text_impl              # noqa: E402
-from add_video_track import add_video_track          # noqa: E402
-from create_draft import create_draft                # noqa: E402
-from save_draft_impl import save_draft_impl          # noqa: E402
+try:   # CapCut-biblioteket trengs bare for å bygge CapCut-prosjekt, ikke for render_annonse.py
+    from add_audio_track import add_audio_track          # noqa: E402
+    from add_text_impl import add_text_impl              # noqa: E402
+    from add_video_track import add_video_track          # noqa: E402
+    from create_draft import create_draft                # noqa: E402
+    from save_draft_impl import save_draft_impl          # noqa: E402
+except ImportError:
+    create_draft = None
 from til_capcut import flytt, mål_fil                # noqa: E402
 
 GLIPE = 0.01   # MCP-en avviser klipp som starter nøyaktig der forrige slutter
@@ -112,6 +115,8 @@ def klippunkter(antall, total, lengde):
 
 
 def bygg(plan, navn):
+    if create_draft is None:
+        sys.exit(f"Fant ikke CapCut-biblioteket i {CAPCUTAPI}. Det trengs bare for CapCut-prosjekt.")
     # To former for plan:
     #   "lyd"   — en ren lydfil, klippene fyller hele bildet
     #   "aroll" — din egen film. Den ligger på spor 1 i hele lengden med lyden
